@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { Suspense } from 'react'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import {
@@ -146,6 +147,7 @@ export default function Home() {
             </a>
           </div>
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Suspense fallback={null}>
               <Show when="signed-out">
                 <SignInButton mode="modal">

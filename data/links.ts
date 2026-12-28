@@ -31,6 +31,19 @@ function isUniqueViolation(error: unknown) {
   return false
 }
 
+// Public lookup used by the redirect route handler; intentionally not scoped by userId.
+export async function getOriginalUrlByShortCode(
+  shortCode: string,
+): Promise<string | null> {
+  const [link] = await db
+    .select({ originalUrl: links.originalUrl })
+    .from(links)
+    .where(eq(links.shortCode, shortCode))
+    .limit(1)
+
+  return link?.originalUrl ?? null
+}
+
 export async function getLinksByUserId(userId: string): Promise<Link[]> {
   return db
     .select()
